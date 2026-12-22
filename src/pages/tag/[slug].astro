@@ -13,15 +13,11 @@ const { slug } = Astro.params;
     <p>共 <span id="article-count">...</span> 篇文章</p>
   </header>
 
-  <div id="articles-container">
+  <div id="articles-container" data-slug={slug}>
     <div class="card text-secondary" style="padding: 40px; text-align: center;">
       <p>載入中...</p>
     </div>
   </div>
-
-  <script is:inline define:vars={{ slug }}>
-    window.__TAG_SLUG__ = slug;
-  </script>
 </BaseLayout>
 
 <script>
@@ -29,11 +25,12 @@ import { categoryIconSvg } from '../../lib/categoryIcon';
 import { coverThumb } from '../../lib/cover';
 
 async function loadTag() {
-  const slug = window.__TAG_SLUG__;
   const titleEl = document.getElementById('tag-title');
   const countEl = document.getElementById('article-count');
   const container = document.getElementById('articles-container');
   if (!container) return;
+  // slug 來自網址，走屬性讓 Astro 跳脫，不放進 inline script
+  const slug = container.dataset.slug;
 
   try {
     const pageSize = 10;

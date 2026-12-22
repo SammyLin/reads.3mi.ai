@@ -17,10 +17,10 @@
     "db:seed:local": "wrangler d1 execute news-3mi-db --local --file=migrations/seed.sql"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/cloudflare": "^11.2.0",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/rss": "^4.0.9",
-    "astro": "^4.16.18",
+    "astro": "^5.18.2",
     "flatpickr": "^4.6.13",
     "highlight.js": "^11.10.0",
     "lucide-astro": "^0.556.0",
@@ -31,6 +31,6 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241224.0",
     "typescript": "^5.7.2",
-    "wrangler": "^3.99.0"
+    "wrangler": "^4.176.2"
   }
 }
