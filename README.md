@@ -4,7 +4,7 @@ Sammy 的 AI 工程筆記站 — 內容風格參考 [80aj.com](https://www.80aj.
 
 ## 技術棧
 
-- **Astro 4** — 靜態站生成（SSG）+ 部分 island
+- **Astro 5** — 靜態站生成（SSG）+ 部分 island
 - **Cloudflare Pages** — CDN 部署
 - **Cloudflare D1** — SQLite 資料庫
 - **Cloudflare R2** — 圖片物件儲存

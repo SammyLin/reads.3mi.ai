@@ -3,9 +3,8 @@ import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: 'https://reads.3mi.ai',
-  output: 'hybrid',
   // /_image 不對外提供；imageService 要設 custom，adapter 才不會蓋掉 endpoint。
-  image: { endpoint: './src/disabled-image-endpoint.ts' },
+  image: { endpoint: { route: '/_image', entrypoint: './src/disabled-image-endpoint.ts' } },
   adapter: cloudflare({
     imageService: 'custom',
     platformProxy: { enabled: true },
