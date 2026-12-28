@@ -6,13 +6,14 @@ reads.3mi.ai 的內容產出全部由一個 Claude Code routine 負責。**沒�
 Claude Code routine
   看站上已有什麼（去重）
   抓 6 個來源，篩 48 小時內
-  挑 1 則「底下有尺可拆」的
+  挑 1 則最值得寫的
   抓原文全文
   照 STYLE.md 寫
-  POST /api/ingest (status=published)
+  POST /api/ingest (status=draft)
+站長在 /admin/review 審核後發布
 ```
 
-**沒有人工審稿。** routine 寫完直接上線，所以 prompt 裡的三條事實紀律（抓不到全文就不寫、數字一律以原文為準、單邊說法要標明）是硬要求，不是建議。要改回人工審稿，把 prompt 第 5 節的 `status` 改成 `draft`，再用 `node scripts/draft-review.mjs` 開審稿台。
+**草稿審核制。** routine 只送草稿，草稿先進 [/admin/review](https://reads.3mi.ai/admin/review)，由站長審核後發布。`status` 一定要明確寫 `draft`，沒帶或拼錯，ingest 會直接發布。prompt 裡的三條事實紀律（抓不到全文就不寫、數字一律以原文為準、單邊說法要標明）仍是硬要求，不是建議，不能把查證留給審稿。
 
 ## 為什麼不用 Worker
 
